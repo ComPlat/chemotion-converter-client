@@ -63,7 +63,10 @@ function IdentifierHeader({ identifier, show, onToggle, onRemove, hovered, setHo
               variant="outline-primary"
               size="sm"
               aria-label={configureTooltip}
-              onClick={() => onConfigure()}
+              onClick={(e) => {
+                e.stopPropagation();
+                onConfigure();
+              }}
             ><Settings size={12}/></Button>
           </OverlayTrigger>
         )}
