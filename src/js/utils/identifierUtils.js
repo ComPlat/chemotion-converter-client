@@ -19,7 +19,7 @@ const initIdentifier = (profile, type, tableIdx = 0) => {
       identifier.key = ''
     }
   } else if (identifier.type === 'tableMetadata') {
-    const tableMetadataOptions = getTableMetadataOptions(getProfileData(profile, tableIdx))
+    const tableMetadataOptions = getTableMetadataOptions(getProfileData(profile, tableIdx)?.tables)
     if (tableMetadataOptions.length > 0) {
       identifier.key = tableMetadataOptions[0].key
       identifier.tableIndex = tableMetadataOptions[0].tableIndex
@@ -137,6 +137,8 @@ const getSelectedMatch = ({identifier: {lineNumber, key, type, value, tableIndex
   }
   if (type === 'tableHeader') {
     const {header} = getProfileData(profile, tableIdx)?.tables?.[tableIndex] || {};
+
+    if (!header) return [];
 
     lineNumber = parseInt(lineNumber);
 
@@ -300,6 +302,7 @@ function BuildIdentifierHandler(profile, setProfile, dataset, tableIdx = 0) {
       }
 
       const regexPattern = value;
+      header = header.filter(x => x != null);
       if (!String(regexPattern).startsWith('^') && !String(regexPattern).endsWith('$')) {
         header = [header.join('\n')];
       }
