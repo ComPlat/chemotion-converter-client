@@ -374,13 +374,15 @@ function AdminAppContent({ ModalComponent, isAdmin }) {
       )
     } else {
       return (
-        <ProfileForm
-          status={status}
-          errorMessage={errorMessage}
-          savable={saveable}
-          error={error}
-          storeProfile={storeProfile}
-          handleShowFileUpload={handleShowFileUpload}/>
+        <ErrorBoundary key={status} onReset={showListView} profile={profile}>
+          <ProfileForm
+            status={status}
+            errorMessage={errorMessage}
+            savable={saveable}
+            error={error}
+            storeProfile={storeProfile}
+            handleShowFileUpload={handleShowFileUpload}/>
+        </ErrorBoundary>
       )
     }
   }
@@ -433,9 +435,7 @@ function AdminAppContent({ ModalComponent, isAdmin }) {
       </Row>
 
       <main>
-        <ErrorBoundary onReset={showListView}>
-          {dispatchView()}
-        </ErrorBoundary>
+        {dispatchView()}
       </main>
 
       <ModalComponent
