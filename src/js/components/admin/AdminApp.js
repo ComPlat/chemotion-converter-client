@@ -12,6 +12,7 @@ import { GENERIC_PREDICATE } from "./form/common/TibFetchService";
 import { AdminProvider, useAdminApp } from "./AppContext";
 import PropTypes from "prop-types";
 import AppModal from "../../utils/modalWrapper";
+import ErrorBoundary from "./ErrorBoundary";
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
@@ -373,13 +374,15 @@ function AdminAppContent({ ModalComponent, isAdmin }) {
       )
     } else {
       return (
-        <ProfileForm
-          status={status}
-          errorMessage={errorMessage}
-          savable={saveable}
-          error={error}
-          storeProfile={storeProfile}
-          handleShowFileUpload={handleShowFileUpload}/>
+        <ErrorBoundary key={status} onReset={showListView} profile={profile}>
+          <ProfileForm
+            status={status}
+            errorMessage={errorMessage}
+            savable={saveable}
+            error={error}
+            storeProfile={storeProfile}
+            handleShowFileUpload={handleShowFileUpload}/>
+        </ErrorBoundary>
       )
     }
   }
