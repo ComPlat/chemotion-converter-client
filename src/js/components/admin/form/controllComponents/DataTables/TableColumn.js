@@ -24,7 +24,8 @@ function TableColumn({
                      }) {
   const updateRegex = (idx, regexPattern, line) => {
     line = parseInt(line)
-    let header = inputTables[idx]['header']
+    let header = inputTables[idx]?.header;
+    if (!header) return '';
     if (!isNaN(line) && header.length + 1 > line) {
       header = header[line - 1]
     }
