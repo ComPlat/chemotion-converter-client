@@ -1,3 +1,26 @@
+## [0.16.3](https://github.com/ComPlat/chemotion-converter-client/compare/v0.16.2...v0.16.3)
+* fixes:
+  * Save button enabled after save, row suffix in header, updated Metadata Identifier UI, trailing features for multiline regex by @StarmanMartin in https://github.com/ComPlat/chemotion-converter-client/pull/181
+  * TypeError: o.substring is not a function in updateRegex; add ErrorBoundary around the profile form by @headri in https://github.com/ComPlat/chemotion-converter-client/pull/194
+* chore:
+  * Bump immutable from 5.1.5 to 5.1.9 by @dependabot[bot] in https://github.com/ComPlat/chemotion-converter-client/pull/175
+  * Bump postcss from 8.5.12 to 8.5.26 by @dependabot[bot] in https://github.com/ComPlat/chemotion-converter-client/pull/178
+  * Bump fast-uri from 3.1.3 to 3.1.7 by @dependabot[bot] in https://github.com/ComPlat/chemotion-converter-client/pull/183
+  * Bump browserslist from 4.28.1 to 4.28.8 by @dependabot[bot] in https://github.com/ComPlat/chemotion-converter-client/pull/185
+  * Bump postcss-selector-parser from 7.1.1 to 7.1.6 by @dependabot[bot] in https://github.com/ComPlat/chemotion-converter-client/pull/188
+  * Bump source-map-js from 1.2.1 to 1.2.2 by @dependabot[bot] in https://github.com/ComPlat/chemotion-converter-client/pull/189
+  * Bump compression from 1.8.1 to 1.8.2 by @dependabot[bot] in https://github.com/ComPlat/chemotion-converter-client/pull/190
+  * Bump proxy-addr from 2.0.7 to 2.0.8 by @dependabot[bot] in https://github.com/ComPlat/chemotion-converter-client/pull/191
+  * Bump shell-quote from 1.9.0 to 1.12.0 by @dependabot[bot] in https://github.com/ComPlat/chemotion-converter-client/pull/192
+  * Bump launch-editor from 2.14.1 to 2.14.2 by @dependabot[bot] in https://github.com/ComPlat/chemotion-converter-client/pull/195
+  * Bump cross-spawn from 7.0.6 to 7.1.2 by @dependabot[bot] in https://github.com/ComPlat/chemotion-converter-client/pull/196
+  * Bump fast-uri from 3.1.7 to 3.1.9 by @dependabot[bot] in https://github.com/ComPlat/chemotion-converter-client/pull/197
+  * Bump serialize-javascript from 7.0.6 to 7.1.4 by @dependabot[bot] in https://github.com/ComPlat/chemotion-converter-client/pull/198
+  * Bump webpack-dev-middleware from 7.4.5 to 7.4.6 by @dependabot[bot] in https://github.com/ComPlat/chemotion-converter-client/pull/199
+  * Bump brace-expansion from 1.1.12 to 1.1.22 by @dependabot[bot] in https://github.com/ComPlat/chemotion-converter-client/pull/200
+  * Bump http-proxy-middleware from 2.0.10 to 2.0.12 by @dependabot[bot] in https://github.com/ComPlat/chemotion-converter-client/pull/201
+
+
 ## [0.16.2](https://github.com/ComPlat/chemotion-converter-client/compare/v0.16.2...v0.16.1)
 * fixes:
   * scope scroll-lock CSS to the app root instead of body/main by @headri in https://github.com/ComPlat/chemotion-converter-client/pull/173
