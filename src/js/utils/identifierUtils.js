@@ -481,19 +481,19 @@ function BuildIdentifierHandler(profile, setProfile, dataset, tableIdx = 0) {
 
     updateRegex: ({lineNumber, key, type = 'tableHeader', value, tableIndex, match}) => {
       const identifier = {lineNumber, key, type, value, tableIndex, match};
-      const resolved = resolveIdentifierValue({identifier, profile, tableIdx});
+      const candidates = getSelectedMatch({identifier, profile, tableIdx});
 
       if (match !== 'regex') {
-        return <p>Current match: <b>{header[0]?.substring(0,100) ?? '-'}</b></p>;
+        return <p>Current match: <b>{candidates[0]?.substring(0,100) ?? '-'}</b></p>;
       }
 
       const regexPattern = value;
-      if (!String(regexPattern).startsWith('^') && !String(regexPattern).endsWith('$')) {
-        header = [header.join('\n')];
-      }
+      const searchIn = (!String(regexPattern).startsWith('^') && !String(regexPattern).endsWith('$'))
+        ? [candidates.join('\n')]
+        : candidates;
       try {
         const regex = new RegExp(regexPattern);
-        const matchResult = header.map((x) => regex.exec(x)).filter(Boolean).map((res => res[1]));
+        const matchResult = searchIn.map((x) => regex.exec(x)).filter(Boolean).map((res => res[1]));
         if (matchResult.length > 0) {
           return <p>Current match: <b>{matchResult[0]}</b> (<a target="_blank" href="https://regex101.com/">regex101</a>)
           </p>;
